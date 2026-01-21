@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, ScrollView, StyleSheet, Button, ActivityIndicator, Dimensions, Platform, TouchableOpacity, Linking } from 'react-native';
+import { View, Text, ScrollView, StyleSheet, ActivityIndicator, Dimensions, Platform, TouchableOpacity, Linking, Image } from 'react-native';
 import { LineChart, BarChart } from "react-native-gifted-charts";
+import { LinearGradient } from 'expo-linear-gradient';
 import api from '../services/api';
 
 const StockDetailScreen = ({ route }) => {
@@ -72,7 +73,16 @@ const StockDetailScreen = ({ route }) => {
                             {quote.change} ({quote.percent_change}%)
                         </Text>
                         <View style={styles.buttonContainer}>
-                            <Button title="Add to Watchlist" onPress={addToWatchlist} />
+                            <TouchableOpacity style={styles.watchlistButton} onPress={addToWatchlist}>
+                                <LinearGradient
+                                    colors={['#667eea', '#764ba2']}
+                                    start={{ x: 0, y: 0 }}
+                                    end={{ x: 1, y: 0 }}
+                                    style={styles.watchlistButtonGradient}
+                                >
+                                    <Text style={styles.watchlistButtonText}>+ Add to Watchlist</Text>
+                                </LinearGradient>
+                            </TouchableOpacity>
                         </View>
                     </View>
                 )}
@@ -154,11 +164,16 @@ const StockDetailScreen = ({ route }) => {
 
                 <Text style={styles.sectionTitle}>Latest News</Text>
                 {news.map((article, index) => (
-                    <TouchableOpacity key={index} style={styles.newsItem} onPress={() => openLink(article.url)}>
-                        <Text style={styles.newsTitle}>{article.title}</Text>
-                        <View style={styles.newsFooter}>
-                            <Text style={styles.newsSource}>{article.source.name}</Text>
-                            <Text style={styles.newsDate}>{new Date(article.publishedAt).toLocaleDateString()}</Text>
+                    <TouchableOpacity key={index} style={styles.newsCard} onPress={() => openLink(article.url)}>
+                        {article.urlToImage && (
+                            <Image source={{ uri: article.urlToImage }} style={styles.newsImage} />
+                        )}
+                        <View style={styles.newsContent}>
+                            <Text style={styles.newsTitle}>{article.title}</Text>
+                            <View style={styles.newsFooter}>
+                                <Text style={styles.newsSource}>{article.source.name}</Text>
+                                <Text style={styles.newsDate}>{new Date(article.publishedAt).toLocaleDateString()}</Text>
+                            </View>
                         </View>
                     </TouchableOpacity>
                 ))}
@@ -170,7 +185,7 @@ const StockDetailScreen = ({ route }) => {
 const styles = StyleSheet.create({
     container: {
         flexGrow: 1,
-        backgroundColor: '#fff',
+        backgroundColor: '#f8f9fa',
         alignItems: 'center',
         paddingBottom: 20
     },
@@ -180,10 +195,30 @@ const styles = StyleSheet.create({
         padding: 20
     },
     header: { alignItems: 'center', marginBottom: 20 },
-    title: { fontSize: 24, fontWeight: 'bold', textAlign: 'center', color: '#333' },
-    price: { fontSize: 36, fontWeight: 'bold', marginVertical: 5, color: '#333' },
+    title: { fontSize: 26, fontWeight: 'bold', textAlign: 'center', color: '#333' },
+    price: { fontSize: 40, fontWeight: 'bold', marginVertical: 8, color: '#667eea' },
     change: { fontSize: 18, fontWeight: '600', marginBottom: 15 },
-    buttonContainer: { marginTop: 10 },
+    buttonContainer: { marginTop: 10, width: '100%' },
+    watchlistButton: {
+        borderRadius: 12,
+        overflow: 'hidden',
+        shadowColor: "#667eea",
+        shadowOffset: { width: 0, height: 3 },
+        shadowOpacity: 0.3,
+        shadowRadius: 6,
+        elevation: 5
+    },
+    watchlistButtonGradient: {
+        paddingVertical: 14,
+        paddingHorizontal: 24,
+        alignItems: 'center',
+        borderRadius: 12
+    },
+    watchlistButtonText: {
+        color: '#fff',
+        fontSize: 16,
+        fontWeight: 'bold'
+    },
 
     chartControlContainer: {
         flexDirection: 'row',
@@ -192,40 +227,60 @@ const styles = StyleSheet.create({
         marginTop: 20,
         marginBottom: 10,
     },
-    sectionTitle: { fontSize: 20, fontWeight: 'bold', color: '#333' },
+    sectionTitle: { fontSize: 22, fontWeight: 'bold', color: '#333', marginTop: 20, marginBottom: 12 },
     toggleContainer: {
         flexDirection: 'row',
-        backgroundColor: '#e0e0e0',
+        backgroundColor: '#e8e8e8',
         borderRadius: 20,
-        padding: 2,
+        padding: 3,
     },
     toggleButton: {
-        paddingVertical: 6,
-        paddingHorizontal: 12,
+        paddingVertical: 8,
+        paddingHorizontal: 16,
         borderRadius: 18,
     },
     activeToggle: {
-        backgroundColor: '#fff',
-        shadowColor: "#000",
-        shadowOffset: { width: 0, height: 1 },
-        shadowOpacity: 0.2,
-        shadowRadius: 1.41,
-        elevation: 2,
+        backgroundColor: '#667eea',
     },
-    toggleText: { fontSize: 14, color: '#666' },
-    activeToggleText: { color: '#000', fontWeight: '600' },
+    toggleText: { fontSize: 14, color: '#666', fontWeight: '500' },
+    activeToggleText: { color: '#fff', fontWeight: 'bold' },
 
     chartContainer: {
         alignItems: 'center',
         justifyContent: 'center',
         marginVertical: 10,
-        // overflow: 'hidden' // Sometimes needed for charts
+        backgroundColor: '#fff',
+        borderRadius: 16,
+        padding: 16,
+        shadowColor: "#000",
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.08,
+        shadowRadius: 8,
+        elevation: 3
     },
-    newsItem: { marginBottom: 15, borderBottomWidth: 1, borderBottomColor: '#f0f0f0', paddingBottom: 15 },
-    newsTitle: { fontSize: 16, fontWeight: '500', lineHeight: 22, color: '#333', marginBottom: 5 },
-    newsFooter: { flexDirection: 'row', justifyContent: 'space-between' },
-    newsSource: { fontSize: 13, color: 'gray' },
-    newsDate: { fontSize: 13, color: 'gray' },
+    newsCard: {
+        marginBottom: 16,
+        backgroundColor: '#fff',
+        borderRadius: 16,
+        overflow: 'hidden',
+        shadowColor: "#000",
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.08,
+        shadowRadius: 8,
+        elevation: 3
+    },
+    newsImage: {
+        width: '100%',
+        height: 180,
+        backgroundColor: '#e8e8e8'
+    },
+    newsContent: {
+        padding: 16
+    },
+    newsTitle: { fontSize: 17, fontWeight: '600', lineHeight: 24, color: '#333', marginBottom: 8 },
+    newsFooter: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 8 },
+    newsSource: { fontSize: 13, color: '#667eea', fontWeight: '600' },
+    newsDate: { fontSize: 13, color: '#999' },
 });
 
 export default StockDetailScreen;

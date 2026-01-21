@@ -67,8 +67,8 @@ const NewsScreen = () => {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: '#f5f5f5',
-        paddingTop: 50, // Safe area padding
+        backgroundColor: '#f8f9fa',
+        paddingTop: 50,
     },
     loadingContainer: {
         flex: 1,
@@ -76,59 +76,61 @@ const styles = StyleSheet.create({
         alignItems: 'center',
     },
     headerTitle: {
-        fontSize: 28,
+        fontSize: 32,
         fontWeight: 'bold',
         paddingHorizontal: 20,
-        marginBottom: 15,
+        marginBottom: 20,
         color: '#333',
     },
     listContent: {
-        paddingHorizontal: 15,
+        paddingHorizontal: 16,
         paddingBottom: 20,
     },
     card: {
         backgroundColor: '#fff',
-        borderRadius: 12,
+        borderRadius: 16,
         overflow: 'hidden',
-        marginBottom: 15,
+        marginBottom: 16,
         elevation: 3,
         shadowColor: '#000',
         shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.1,
-        shadowRadius: 4,
+        shadowOpacity: 0.08,
+        shadowRadius: 8,
     },
     image: {
         width: '100%',
-        height: 150,
-        backgroundColor: '#eee',
+        height: 180,
+        backgroundColor: '#e8e8e8',
     },
     textContainer: {
-        padding: 15,
+        padding: 16,
     },
     title: {
         fontSize: 18,
         fontWeight: 'bold',
         color: '#333',
         marginBottom: 8,
+        lineHeight: 24
     },
     description: {
         fontSize: 14,
         color: '#666',
-        marginBottom: 10,
+        marginBottom: 12,
         lineHeight: 20,
     },
     footer: {
         flexDirection: 'row',
         justifyContent: 'space-between',
         alignItems: 'center',
+        marginTop: 4
     },
     source: {
-        fontSize: 12,
-        color: '#007AFF',
+        fontSize: 13,
+        color: '#667eea',
         fontWeight: '600',
     },
     date: {
-        fontSize: 12,
+        fontSize: 13,
         color: '#999',
     },
 });

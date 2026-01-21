@@ -72,18 +72,19 @@ const WatchlistScreen = ({ navigation }) => {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: '#f5f7fa',
+        backgroundColor: '#f8f9fa',
         alignItems: 'center',
-        padding: 10
+        padding: 12
     },
     contentContainer: {
         width: '100%',
         maxWidth: 600,
     },
     header: {
-        fontSize: 28,
+        fontSize: 32,
         fontWeight: 'bold',
         marginBottom: 20,
+        marginTop: 10,
         color: '#333',
         paddingLeft: 5
     },
@@ -91,25 +92,29 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         backgroundColor: '#fff',
-        marginBottom: 10,
-        borderRadius: 8,
-        elevation: 2,
+        marginBottom: 12,
+        borderRadius: 16,
+        elevation: 3,
         shadowColor: "#000",
-        shadowOffset: { width: 0, height: 1 },
-        shadowOpacity: 0.1,
-        shadowRadius: 2,
-        paddingRight: 15,
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.08,
+        shadowRadius: 8,
+        paddingRight: 12,
+        borderLeftWidth: 4,
+        borderLeftColor: '#667eea'
     },
     item: {
         flex: 1,
-        padding: 15,
+        padding: 18,
     },
     deleteButton: {
-        padding: 10,
+        padding: 12,
+        backgroundColor: '#ffe5e5',
+        borderRadius: 12,
     },
-    symbol: { fontSize: 18, fontWeight: 'bold', color: '#333' },
-    viewDetails: { color: '#007AFF', fontWeight: '500' },
-    empty: { textAlign: 'center', marginTop: 50, color: 'gray', fontSize: 16 },
+    symbol: { fontSize: 20, fontWeight: 'bold', color: '#667eea' },
+    viewDetails: { color: '#666', fontWeight: '500', marginTop: 4, fontSize: 14 },
+    empty: { textAlign: 'center', marginTop: 50, color: '#999', fontSize: 16 },
 });
 
 export default WatchlistScreen;
